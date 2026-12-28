@@ -46,6 +46,7 @@ IGNORE_INSTRUMENTS = {
     "PSSU/DIAS",
     "PSSU/UGLD",
     "TQBR/DIOD",
+    "TQBR/EUTR",
 }
 
 TOTAL_MONEY_AVAILABLE = Decimal("100000000.00")
@@ -689,6 +690,9 @@ async def _buy(dest_client, dest_account, instrument_id, delta):
     lot = instrument_info["lot"]
     nominal = Decimal(instrument_info["nominal"])
 
+    if full_id in IGNORE_INSTRUMENTS:
+        return
+
     order_id = None
     order_price = None
 
@@ -776,6 +780,9 @@ async def _sell(dest_client, dest_account, instrument_id, delta, sell_all):
     full_id = instrument_info["full_id"]
     lot = instrument_info["lot"]
     nominal = Decimal(instrument_info["nominal"])
+
+    if full_id in IGNORE_INSTRUMENTS:
+        return
 
     order_id = None
     order_price = None
