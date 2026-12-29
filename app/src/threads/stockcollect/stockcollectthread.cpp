@@ -122,6 +122,7 @@ constexpr qint64 ONE_MONTH                          = 31LL * ONE_DAY;
 constexpr qint64 SLEEP_DELAY                        = 5LL * MS_IN_SECOND; // 5 seconds
 constexpr qint64 MOSCOW_TIME                        = 3 * ONE_HOUR;       // 3 hours
 constexpr qint64 MAX_GRPC_TIME_LIMIT                = ONE_MONTH;          // 1 month
+constexpr double HUNDRED_PERCENT                    = 100.0;
 constexpr int    LOGO_SIZE                          = 24;
 constexpr int    HTTP_STATUS_CODE_OK                = 200;
 constexpr int    HTTP_STATUS_CODE_TOO_MANY_REQUESTS = 429;
@@ -347,6 +348,7 @@ obtainInstrumentsFromShares(QThread* parentThread, IGrpcClient* grpcClient, Inst
                 instrument.ticker            = QString::fromStdString(tinkoffShare.ticker());
                 instrument.name              = QString::fromStdString(tinkoffShare.name());
                 instrument.lot               = tinkoffShare.lot();
+                instrument.nominal           = 1.0;
                 instrument.pricePrecision    = quotationPrecision(tinkoffShare.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffShare.min_price_increment());
 
@@ -376,6 +378,7 @@ obtainInstrumentsFromBonds(QThread* parentThread, IGrpcClient* grpcClient, Instr
                 instrument.ticker            = QString::fromStdString(tinkoffBond.ticker());
                 instrument.name              = QString::fromStdString(tinkoffBond.name());
                 instrument.lot               = tinkoffBond.lot();
+                instrument.nominal           = quotationToDouble(tinkoffBond.nominal()) / HUNDRED_PERCENT;
                 instrument.pricePrecision    = quotationPrecision(tinkoffBond.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffBond.min_price_increment());
 
@@ -406,6 +409,7 @@ static void obtainInstrumentsFromCurrencies(
                 instrument.ticker            = QString::fromStdString(tinkoffCurrency.ticker());
                 instrument.name              = QString::fromStdString(tinkoffCurrency.name());
                 instrument.lot               = tinkoffCurrency.lot();
+                instrument.nominal           = 1.0;
                 instrument.pricePrecision    = quotationPrecision(tinkoffCurrency.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffCurrency.min_price_increment());
 
@@ -439,6 +443,7 @@ obtainInstrumentsFromEtfs(QThread* parentThread, IGrpcClient* grpcClient, Instru
                 instrument.ticker            = QString::fromStdString(tinkoffEtf.ticker());
                 instrument.name              = QString::fromStdString(tinkoffEtf.name());
                 instrument.lot               = tinkoffEtf.lot();
+                instrument.nominal           = 1.0;
                 instrument.pricePrecision    = quotationPrecision(tinkoffEtf.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffEtf.min_price_increment());
 
@@ -468,6 +473,8 @@ obtainInstrumentsFromFutures(QThread* parentThread, IGrpcClient* grpcClient, Ins
                 instrument.ticker            = QString::fromStdString(tinkoffFuture.ticker());
                 instrument.name              = QString::fromStdString(tinkoffFuture.name());
                 instrument.lot               = tinkoffFuture.lot();
+                instrument.nominal           = quotationToDouble(tinkoffFuture.min_price_increment_amount()) /
+                                     quotationToDouble(tinkoffFuture.min_price_increment());
                 instrument.pricePrecision    = quotationPrecision(tinkoffFuture.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffFuture.min_price_increment());
 

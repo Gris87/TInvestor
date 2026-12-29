@@ -29,6 +29,7 @@ TEST_F(Test_Instrument, Test_constructor_and_destructor)
     ASSERT_EQ(instrument.ticker,            "");
     ASSERT_EQ(instrument.name,              "");
     ASSERT_EQ(instrument.lot,               0);
+    ASSERT_NEAR(instrument.nominal,         0.0, 0.0001);
     ASSERT_EQ(instrument.pricePrecision,    0);
     ASSERT_EQ(instrument.minPriceIncrement, Quotation(0, 0));
     // clang-format on
@@ -41,8 +42,9 @@ TEST_F(Test_Instrument, Test_copy_constructor)
     instrument.ticker            = "a";
     instrument.name              = "b";
     instrument.lot               = 1;
-    instrument.pricePrecision    = 2;
-    instrument.minPriceIncrement = Quotation(3, 4);
+    instrument.nominal           = 2.0;
+    instrument.pricePrecision    = 3;
+    instrument.minPriceIncrement = Quotation(4, 5);
 
     const Instrument instrument2(instrument);
 
@@ -50,8 +52,9 @@ TEST_F(Test_Instrument, Test_copy_constructor)
     ASSERT_EQ(instrument2.ticker,            "a");
     ASSERT_EQ(instrument2.name,              "b");
     ASSERT_EQ(instrument2.lot,               1);
-    ASSERT_EQ(instrument2.pricePrecision,    2);
-    ASSERT_EQ(instrument2.minPriceIncrement, Quotation(3, 4));
+    ASSERT_NEAR(instrument2.nominal,         2.0, 0.0001);
+    ASSERT_EQ(instrument2.pricePrecision,    3);
+    ASSERT_EQ(instrument2.minPriceIncrement, Quotation(4, 5));
     // clang-format on
 }
 
@@ -63,8 +66,9 @@ TEST_F(Test_Instrument, Test_assign)
     instrument.ticker            = "a";
     instrument.name              = "b";
     instrument.lot               = 1;
-    instrument.pricePrecision    = 2;
-    instrument.minPriceIncrement = Quotation(3, 4);
+    instrument.nominal           = 2.0;
+    instrument.pricePrecision    = 3;
+    instrument.minPriceIncrement = Quotation(4, 5);
 
     instrument2 = instrument;
 
@@ -72,8 +76,9 @@ TEST_F(Test_Instrument, Test_assign)
     ASSERT_EQ(instrument2.ticker,            "a");
     ASSERT_EQ(instrument2.name,              "b");
     ASSERT_EQ(instrument2.lot,               1);
-    ASSERT_EQ(instrument2.pricePrecision,    2);
-    ASSERT_EQ(instrument2.minPriceIncrement, Quotation(3, 4));
+    ASSERT_NEAR(instrument2.nominal,         2.0, 0.0001);
+    ASSERT_EQ(instrument2.pricePrecision,    3);
+    ASSERT_EQ(instrument2.minPriceIncrement, Quotation(4, 5));
     // clang-format on
 }
 
@@ -85,6 +90,7 @@ TEST_F(Test_Instrument, Test_resetIfNotFound)
     ASSERT_EQ(instrument.ticker,            "");
     ASSERT_EQ(instrument.name,              "");
     ASSERT_EQ(instrument.lot,               0);
+    ASSERT_NEAR(instrument.nominal,         0.0, 0.0001);
     ASSERT_EQ(instrument.pricePrecision,    0);
     ASSERT_EQ(instrument.minPriceIncrement, Quotation(0, 0));
     // clang-format on
@@ -95,6 +101,7 @@ TEST_F(Test_Instrument, Test_resetIfNotFound)
     ASSERT_EQ(instrument.ticker,            "aaaaa");
     ASSERT_EQ(instrument.name,              "?????");
     ASSERT_EQ(instrument.lot,               1);
+    ASSERT_NEAR(instrument.nominal,         1.0, 0.0001);
     ASSERT_EQ(instrument.pricePrecision,    2);
     ASSERT_EQ(instrument.minPriceIncrement, Quotation(0, 0));
     // clang-format on
@@ -108,11 +115,13 @@ TEST_F(Test_Instrument, Test_fromJsonObject)
     ASSERT_EQ(instrument.ticker,            "");
     ASSERT_EQ(instrument.name,              "");
     ASSERT_EQ(instrument.lot,               0);
+    ASSERT_NEAR(instrument.nominal,         0.0, 0.0001);
     ASSERT_EQ(instrument.pricePrecision,    0);
     ASSERT_EQ(instrument.minPriceIncrement, Quotation(0, 0));
     // clang-format on
 
-    const QString content = R"({"lot":1,"minPriceIncrement":{"nano":4,"units":3},"name":"b","pricePrecision":2,"ticker":"a"})";
+    const QString content =
+        R"({"lot":1,"minPriceIncrement":{"nano":5,"units":4},"name":"b","nominal":"2.00000","pricePrecision":3,"ticker":"a"})";
 
     const simdjson::padded_string jsonData(content.toStdString());
 
@@ -125,8 +134,9 @@ TEST_F(Test_Instrument, Test_fromJsonObject)
     ASSERT_EQ(instrument.ticker,            "a");
     ASSERT_EQ(instrument.name,              "b");
     ASSERT_EQ(instrument.lot,               1);
-    ASSERT_EQ(instrument.pricePrecision,    2);
-    ASSERT_EQ(instrument.minPriceIncrement, Quotation(3, 4));
+    ASSERT_NEAR(instrument.nominal,         2.0, 0.0001);
+    ASSERT_EQ(instrument.pricePrecision,    3);
+    ASSERT_EQ(instrument.minPriceIncrement, Quotation(4, 5));
     // clang-format on
 
     const simdjson::padded_string jsonData2 = R"({"bad_key":1})"_padded;
@@ -144,15 +154,16 @@ TEST_F(Test_Instrument, Test_toJsonObject)
     instrument.ticker            = "a";
     instrument.name              = "b";
     instrument.lot               = 1;
-    instrument.pricePrecision    = 2;
-    instrument.minPriceIncrement = Quotation(3, 4);
+    instrument.nominal           = 2.0;
+    instrument.pricePrecision    = 3;
+    instrument.minPriceIncrement = Quotation(4, 5);
 
     const QJsonObject   jsonObject = instrument.toJsonObject();
     const QJsonDocument jsonDoc(jsonObject);
 
     const QString content = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
     const QString expectedContent =
-        R"({"lot":1,"minPriceIncrement":{"nano":4,"units":3},"name":"b","pricePrecision":2,"ticker":"a"})";
+        R"({"lot":1,"minPriceIncrement":{"nano":5,"units":4},"name":"b","nominal":"2.00000","pricePrecision":3,"ticker":"a"})";
 
     ASSERT_EQ(content, expectedContent);
 }
@@ -165,14 +176,16 @@ TEST_F(Test_Instrument, Test_equals)
     instrument.ticker            = "a";
     instrument.name              = "b";
     instrument.lot               = 1;
-    instrument.pricePrecision    = 2;
-    instrument.minPriceIncrement = Quotation(3, 4);
+    instrument.nominal           = 2.0;
+    instrument.pricePrecision    = 3;
+    instrument.minPriceIncrement = Quotation(4, 5);
 
     instrument2.ticker            = "a";
     instrument2.name              = "b";
     instrument2.lot               = 1;
-    instrument2.pricePrecision    = 2;
-    instrument2.minPriceIncrement = Quotation(3, 4);
+    instrument2.nominal           = 2.0;
+    instrument2.pricePrecision    = 3;
+    instrument2.minPriceIncrement = Quotation(4, 5);
 
     ASSERT_EQ(instrument, instrument2);
 
@@ -191,13 +204,18 @@ TEST_F(Test_Instrument, Test_equals)
     instrument2.lot = 1;
     ASSERT_EQ(instrument, instrument2);
 
-    instrument2.pricePrecision = -2;
+    instrument2.nominal = -2.0;
     ASSERT_NE(instrument, instrument2);
-    instrument2.pricePrecision = 2;
+    instrument2.nominal = 2.0;
     ASSERT_EQ(instrument, instrument2);
 
-    instrument2.minPriceIncrement = Quotation(-3, -4);
+    instrument2.pricePrecision = -3;
     ASSERT_NE(instrument, instrument2);
-    instrument2.minPriceIncrement = Quotation(3, 4);
+    instrument2.pricePrecision = 3;
+    ASSERT_EQ(instrument, instrument2);
+
+    instrument2.minPriceIncrement = Quotation(-4, -5);
+    ASSERT_NE(instrument, instrument2);
+    instrument2.minPriceIncrement = Quotation(4, 5);
     ASSERT_EQ(instrument, instrument2);
 }

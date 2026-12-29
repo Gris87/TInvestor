@@ -48,11 +48,7 @@ TEST_F(Test_HttpClient, Test_get)
         if (result.statusCode == 200)
         {
             ASSERT_EQ(
-                QString::fromUtf8(result.body)
-                    .startsWith(
-                        "{\n  \"args\": {\n    \"hello\": \"test\"\n  }, \n  \"data\": \"\", \n  \"files\": {}, \n  \"form\": "
-                        "{}, \n  \"headers\": {\n    \"Accept-Encoding\": "
-                    ),
+                QString::fromUtf8(result.body).startsWith("{\n  \"args\": {\n    \"hello\": \"test\"\n  },\n  \"headers\": {"),
                 true
             );
 

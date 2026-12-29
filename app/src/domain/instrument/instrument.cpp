@@ -4,10 +4,15 @@
 
 
 
+constexpr double DOUBLE_EPSILON = 0.0001;
+
+
+
 Instrument::Instrument() :
     ticker(),
     name(),
     lot(),
+    nominal(),
     pricePrecision(),
     minPriceIncrement()
 {
@@ -20,6 +25,7 @@ void Instrument::resetIfNotFound(const QString& instrumentId)
         ticker         = instrumentId;
         name           = "?????";
         lot            = 1;
+        nominal        = 1.0;
         pricePrecision = 2;
     }
 }
@@ -39,6 +45,11 @@ static void instrumentNameParse(Instrument* instrument, simdjson::ondemand::valu
 static void instrumentLotParse(Instrument* instrument, simdjson::ondemand::value value)
 {
     instrument->lot = value.get_int64();
+}
+
+static void instrumentNominalParse(Instrument* instrument, simdjson::ondemand::value value)
+{
+    instrument->nominal = value.get_double_in_string();
 }
 
 static void instrumentPricePrecisionParse(Instrument* instrument, simdjson::ondemand::value value)
@@ -65,6 +76,7 @@ static const QMap<std::string_view, ParseHandler> PARSE_HANDLER{ // clazy:exclud
     {"ticker",            instrumentTickerParse           },
     {"name",              instrumentNameParse             },
     {"lot",               instrumentLotParse              },
+    {"nominal",           instrumentNominalParse          },
     {"pricePrecision",    instrumentPricePrecisionParse   },
     {"minPriceIncrement", instrumentMinPriceIncrementParse}
 };
@@ -89,6 +101,7 @@ QJsonObject Instrument::toJsonObject() const
     res.insert("ticker",            ticker);
     res.insert("name",              name);
     res.insert("lot",               lot);
+    res.insert("nominal",           QString::number(nominal, 'f', 5));
     res.insert("pricePrecision",    pricePrecision);
     res.insert("minPriceIncrement", minPriceIncrement.toJsonObject());
     // clang-format on
@@ -98,6 +111,10 @@ QJsonObject Instrument::toJsonObject() const
 
 bool operator==(const Instrument& lhs, const Instrument& rhs)
 {
-    return lhs.ticker == rhs.ticker && lhs.name == rhs.name && lhs.lot == rhs.lot && lhs.pricePrecision == rhs.pricePrecision &&
+    return lhs.ticker == rhs.ticker &&
+           lhs.name == rhs.name &&
+           lhs.lot == rhs.lot &&
+           qAbs(lhs.nominal - rhs.nominal) < DOUBLE_EPSILON &&
+           lhs.pricePrecision == rhs.pricePrecision &&
            lhs.minPriceIncrement == rhs.minPriceIncrement;
 }

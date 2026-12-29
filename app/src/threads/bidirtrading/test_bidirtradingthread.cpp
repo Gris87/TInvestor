@@ -132,6 +132,7 @@ TEST_F(Test_BiDirTradingThread, Test_run)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 1;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 2;
     instrument.minPriceIncrement = Quotation(1, 0);
 
@@ -185,6 +186,7 @@ TEST_F(Test_BiDirTradingThread, Test_trade)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 1;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 2;
     instrument.minPriceIncrement = Quotation(1, 0);
 
@@ -973,6 +975,7 @@ TEST_F(Test_BiDirTradingThread, Test_calculateBuySellPriceAndLots)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 1;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 2;
     instrument.minPriceIncrement = Quotation(1, 0);
 
@@ -1132,6 +1135,7 @@ TEST_F(Test_BiDirTradingThread, Test_calculateBuyPrice)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 1;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 2;
     instrument.minPriceIncrement = Quotation(1, 0);
 
@@ -1242,6 +1246,7 @@ TEST_F(Test_BiDirTradingThread, Test_calculateSellPrice)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 1;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 2;
     instrument.minPriceIncrement = Quotation(1, 0);
 

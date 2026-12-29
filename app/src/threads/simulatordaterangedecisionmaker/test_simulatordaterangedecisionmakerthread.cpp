@@ -185,18 +185,21 @@ TEST_F(Test_SimulatorDateRangeDecisionMakerThread, Test_run)
     instrument1.ticker            = "RUBLE";
     instrument1.name              = "Ruble";
     instrument1.lot               = 1;
+    instrument1.nominal           = 1.0;
     instrument1.pricePrecision    = 2;
     instrument1.minPriceIncrement = Quotation(0, 10000000);
 
     instrument2.ticker            = "ABBA";
     instrument2.name              = "Abstract Basics";
     instrument2.lot               = 5;
+    instrument2.nominal           = 1.0;
     instrument2.pricePrecision    = 1;
     instrument2.minPriceIncrement = Quotation(0, 100000000);
 
     instrument3.ticker            = "BASE";
     instrument3.name              = "Basketball enhancement";
     instrument3.lot               = 10;
+    instrument3.nominal           = 1.0;
     instrument3.pricePrecision    = 2;
     instrument3.minPriceIncrement = Quotation(0, 10000000);
 

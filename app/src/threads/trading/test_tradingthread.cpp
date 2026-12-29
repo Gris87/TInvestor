@@ -93,6 +93,7 @@ TEST_F(Test_TradingThread, Test_run)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 10;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 3;
     instrument.minPriceIncrement = Quotation(0, 1000000);
 
@@ -258,6 +259,7 @@ TEST_F(Test_TradingThread, Test_buy)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 10;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 3;
     instrument.minPriceIncrement = Quotation(0, 1000000);
 
@@ -750,6 +752,7 @@ TEST_F(Test_TradingThread, Test_sell)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 10;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 3;
     instrument.minPriceIncrement = Quotation(0, 1000000);
 
@@ -1171,6 +1174,7 @@ TEST_F(Test_TradingThread, Test_calculateBuyPrice)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 10;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 3;
     instrument.minPriceIncrement = Quotation(0, 1000000);
 
@@ -1289,6 +1293,7 @@ TEST_F(Test_TradingThread, Test_calculateSellPrice)
     instrument.ticker            = "ABBA";
     instrument.name              = "Abstract Basics";
     instrument.lot               = 10;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 3;
     instrument.minPriceIncrement = Quotation(0, 1000000);
 

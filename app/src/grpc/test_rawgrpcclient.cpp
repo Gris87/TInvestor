@@ -17,7 +17,7 @@ const char* const STOCK_UID    = "cf9ed7ef-784d-4c2c-aabe-362891fcd80c";
 const char* const BOND_UID     = "2c7c296c-1f26-429f-ad8b-03fa1b6ba7fa";
 const char* const CURRENCY_UID = "a22a1263-8e1b-4546-a1aa-416463f104d3";
 const char* const ETF_UID      = "a238f8c4-4a88-4f75-9640-702ce5f6d75f";
-const char* const FUTURE_UID   = "c647b0dc-07f8-4b17-a169-696c1287f917";
+const char* const FUTURE_UID   = "69f29a6f-6eb1-436d-8514-982c8ddf951d";
 const char* const SPBE_UID     = "15dc2120-29d2-48b8-87c0-da1d95255f68";
 
 constexpr int MAX_LIMIT_FOR_INTERVAL_1_MIN = 2400;
@@ -481,7 +481,7 @@ TEST_F(Test_RawGrpcClient, Test_findEtfs)
     ASSERT_EQ(resp->instruments(index).dshort_min().nano(),                0);
     ASSERT_EQ(resp->instruments(index).short_enabled_flag(),               false);
     ASSERT_EQ(resp->instruments(index).name(),                             "\u041F\u0435\u0440\u0432\u0430\u044F \u2013 \u0424\u043E\u043D\u0434 \u041A\u043E\u0440\u043F\u043E\u0440\u0430\u0442\u0438\u0432\u043D\u044B\u0435 \u043E\u0431\u043B\u0438\u0433\u0430\u0446\u0438\u0438"); // First - Corporate Bonds Fund
-    ASSERT_EQ(resp->instruments(index).exchange(),                         "moex_not_morning_not_evening");
+    ASSERT_EQ(resp->instruments(index).exchange(),                         "moex_not_morning");
     ASSERT_EQ(resp->instruments(index).fixed_commission().units(),         0);
     ASSERT_EQ(resp->instruments(index).fixed_commission().nano(),          0);
     ASSERT_EQ(resp->instruments(index).focus_type(),                       "equity");
@@ -554,8 +554,8 @@ TEST_F(Test_RawGrpcClient, Test_findFutures)
     ASSERT_EQ(status.ok(),                                                   true);
     ASSERT_GE(resp->instruments_size(),                                      325);
     ASSERT_GE(index,                                                         0);
-    ASSERT_EQ(resp->instruments(index).figi(),                               "FUTWHEAT1126");
-    ASSERT_EQ(resp->instruments(index).ticker(),                             "W4X6");
+    ASSERT_EQ(resp->instruments(index).figi(),                               "FUTWHEAT0127");
+    ASSERT_EQ(resp->instruments(index).ticker(),                             "W4F7");
     ASSERT_EQ(resp->instruments(index).class_code(),                         "SPBFUT");
     ASSERT_EQ(resp->instruments(index).lot(),                                1);
     ASSERT_EQ(resp->instruments(index).currency(),                           "rub");
@@ -568,9 +568,9 @@ TEST_F(Test_RawGrpcClient, Test_findFutures)
     // ASSERT_EQ(resp->instruments(index).dshort_min().units(),                 0);
     // ASSERT_EQ(resp->instruments(index).dshort_min().nano(),                  250000000);
     ASSERT_EQ(resp->instruments(index).short_enabled_flag(),                 true);
-    ASSERT_EQ(resp->instruments(index).name(),                               "WHEAT-11.26 \u0418\u043D\u0434\u0435\u043A\u0441 \u041F\u0448\u0435\u043D\u0438\u0446\u044B"); // WHEAT-8.26 Wheat Index
+    ASSERT_EQ(resp->instruments(index).name(),                               "WHEAT-1.27 \u0418\u043D\u0434\u0435\u043A\u0441 \u041F\u0448\u0435\u043D\u0438\u0446\u044B"); // WHEAT-8.26 Wheat Index
     ASSERT_EQ(resp->instruments(index).exchange(),                           "forts_futures_weekend");
-    ASSERT_EQ(resp->instruments(index).first_trade_date().seconds(),         1763622000);
+    ASSERT_EQ(resp->instruments(index).first_trade_date().seconds(),         1769065200);
     // ASSERT_EQ(resp->instruments(index).last_trade_date().seconds(),          1788192300);
     ASSERT_EQ(resp->instruments(index).futures_type(),                       "DELIVERY_TYPE_CASH_SETTLEMENT");
     ASSERT_EQ(resp->instruments(index).asset_type(),                         "TYPE_COMMODITY");
@@ -590,7 +590,7 @@ TEST_F(Test_RawGrpcClient, Test_findFutures)
     ASSERT_EQ(resp->instruments(index).api_trade_available_flag(),           true);
     ASSERT_EQ(resp->instruments(index).uid(),                                FUTURE_UID);
     ASSERT_EQ(resp->instruments(index).real_exchange(),                      tinkoff::REAL_EXCHANGE_MOEX);
-    ASSERT_EQ(resp->instruments(index).position_uid(),                       "0ad61feb-44b5-4ecf-bd0c-631f828f14a6");
+    ASSERT_EQ(resp->instruments(index).position_uid(),                       "e09f521d-86e9-4d29-91ac-7cf735af1ff9");
     ASSERT_EQ(resp->instruments(index).basic_asset_position_uid(),           "");
     // ASSERT_EQ(resp->instruments(index).required_tests_size(),                0);
     ASSERT_EQ(resp->instruments(index).for_iis_flag(),                       true);
@@ -712,17 +712,30 @@ TEST_F(Test_RawGrpcClient, Test_getPortfolio)
 
     const grpc::Status status = client->getPortfolio(operationsService, &context, req, resp.get());
 
+    int index = -1;
+
+    for (int i = 0; i < resp->positions_size(); ++i)
+    {
+        if (resp->positions(i).instrument_uid() == RUBLE_UID)
+        {
+            index = i;
+
+            break;
+        }
+    }
+
     // clang-format off
-    ASSERT_EQ(status.ok(),                             true);
-    ASSERT_EQ(resp->account_id(),                      "ca0ed5fe-8806-48ab-a306-2c153a18863f");
-    ASSERT_NE(resp->total_amount_currencies().units(), 0);
-    ASSERT_NE(resp->total_amount_portfolio().units(),  0);
-    ASSERT_GT(resp->positions_size(),                  0);
-    ASSERT_EQ(resp->positions(0).figi(),               "RUB000UTSTOM");
-    ASSERT_EQ(resp->positions(0).instrument_type(),    "currency");
-    ASSERT_NE(resp->positions(0).quantity().units(),   0);
-    ASSERT_NE(resp->positions(0).position_uid(),       "");
-    ASSERT_EQ(resp->positions(0).instrument_uid(),     RUBLE_UID);
+    ASSERT_EQ(status.ok(),                               true);
+    ASSERT_EQ(resp->account_id(),                        "ca0ed5fe-8806-48ab-a306-2c153a18863f");
+    ASSERT_NE(resp->total_amount_currencies().units(),   0);
+    ASSERT_NE(resp->total_amount_portfolio().units(),    0);
+    ASSERT_GT(resp->positions_size(),                    0);
+    ASSERT_GE(index,                                     0);
+    ASSERT_EQ(resp->positions(index).figi(),             "RUB000UTSTOM");
+    ASSERT_EQ(resp->positions(index).instrument_type(),  "currency");
+    ASSERT_NE(resp->positions(index).quantity().units(), 0);
+    ASSERT_NE(resp->positions(index).position_uid(),     "");
+    ASSERT_EQ(resp->positions(index).instrument_uid(),   RUBLE_UID);
     // clang-format on
 }
 

@@ -27,6 +27,7 @@ struct Instrument
     QString   ticker;
     QString   name;
     qint32    lot;
+    double    nominal;
     qint8     pricePrecision;
     Quotation minPriceIncrement;
 };

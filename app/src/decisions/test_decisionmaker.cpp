@@ -268,18 +268,21 @@ TEST_F(Test_DecisionMaker, Test_makeDecision)
     instrument1.ticker            = "ABBA";
     instrument1.name              = "Abstract Basics";
     instrument1.lot               = 5;
+    instrument1.nominal           = 1.0;
     instrument1.pricePrecision    = 1;
     instrument1.minPriceIncrement = Quotation(0, 100000000);
 
     instrument2.ticker            = "BASE";
     instrument2.name              = "Basketball enhancement";
     instrument2.lot               = 10;
+    instrument2.nominal           = 1.0;
     instrument2.pricePrecision    = 2;
     instrument2.minPriceIncrement = Quotation(0, 10000000);
 
     instrument3.ticker            = "HNYA";
     instrument3.name              = "The best of the best";
     instrument3.lot               = 100;
+    instrument3.nominal           = 1.0;
     instrument3.pricePrecision    = 3;
     instrument3.minPriceIncrement = Quotation(0, 5000000);
 

@@ -515,6 +515,7 @@ TEST_F(Test_OperationsThread, Test_handleOperationItem)
     instrument.ticker            = "LETO";
     instrument.name              = "Leto & arbalety";
     instrument.lot               = 1000;
+    instrument.nominal           = 1.0;
     instrument.pricePrecision    = 4;
     instrument.minPriceIncrement = Quotation(0, 100000);
 

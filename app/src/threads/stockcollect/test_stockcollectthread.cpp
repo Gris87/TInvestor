@@ -380,7 +380,7 @@ TEST_F(Test_StockCollectThread, Test_run)
     EXPECT_CALL(*stocksStorageMock, readLock());
     EXPECT_CALL(*stocksStorageMock, getStocks()).WillOnce(ReturnRef(stocks));
     EXPECT_CALL(*stocksStorageMock, readUnlock());
-    EXPECT_CALL(*configMock, getStorageMonthLimit()).WillOnce(Return(23));
+    EXPECT_CALL(*configMock, getStorageMonthLimit()).WillOnce(Return(25));
 
     EXPECT_CALL(*fileFactoryMock, newInstance(QString("%1/cache/stocks/aaaaa_2024.zip").arg(appDir)))
         .WillOnce(Return(std::shared_ptr<IFile>(zipFileMock1)));
