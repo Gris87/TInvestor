@@ -511,13 +511,13 @@ static int runApplication(QApplication* app)
     DetectDividendsThread    detectDividendsThread(&stocksStorage, &timeUtils, &httpClient);
     DetectShortsThread       detectShortsThread(&stocksStorage, &grpcClient);
     LastPriceThread          lastPriceThread(&stocksStorage, &timeUtils, &grpcClient);
-    PortfolioLastPriceThread simulatorPortfolioLastPriceThread(&timeUtils, &grpcClient);
+    PortfolioLastPriceThread simulatorPortfolioLastPriceThread(&instrumentsStorage, &timeUtils, &grpcClient);
     OperationsThread         operationsThread(
         &autoPilotOperationsDatabase, &instrumentsStorage, &logosStorage, &timeUtils, &grpcClient, &grpcRetryClient, &optimizer
     );
     LogsThread                   logsThread(&autoPilotLogsDatabase, &instrumentsStorage, &logosStorage, &optimizer);
     PortfolioThread              portfolioThread(&instrumentsStorage, &logosStorage, &timeUtils, &grpcClient, &grpcRetryClient);
-    PortfolioLastPriceThread     autoPilotPortfolioLastPriceThread(&timeUtils, &grpcClient);
+    PortfolioLastPriceThread     autoPilotPortfolioLastPriceThread(&instrumentsStorage, &timeUtils, &grpcClient);
     SimulatorDecisionMakerThread simulatorDecisionMakerThread(
         &simulatorSettingsEditor,
         &simulatorOperationsDatabase,

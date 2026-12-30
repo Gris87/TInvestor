@@ -14,8 +14,11 @@ constexpr qint64 SLEEP_DELAY        = 5LL * MS_IN_SECOND; // 5 seconds
 
 
 
-PortfolioLastPriceThread::PortfolioLastPriceThread(ITimeUtils* timeUtils, IGrpcClient* grpcClient, QObject* parent) :
+PortfolioLastPriceThread::PortfolioLastPriceThread(
+    IInstrumentsStorage* instrumentsStorage, ITimeUtils* timeUtils, IGrpcClient* grpcClient, QObject* parent
+) :
     IPortfolioLastPriceThread(parent),
+    mInstrumentsStorage(instrumentsStorage),
     mRwMutex(new QReadWriteLock()),
     mTimeUtils(timeUtils),
     mGrpcClient(grpcClient),
@@ -153,7 +156,14 @@ bool PortfolioLastPriceThread::createMarketDataStream()
 void PortfolioLastPriceThread::handleLastPrice(const tinkoff::LastPrice& lastPriceResp)
 {
     const QString instrumentId = QString::fromStdString(lastPriceResp.instrument_uid());
-    const float   price        = quotationToFloat(lastPriceResp.price());
+
+    mInstrumentsStorage->readLock();
+    Instrument instrument = mInstrumentsStorage->getInstruments().value(instrumentId);
+    mInstrumentsStorage->readUnlock();
+
+    instrument.resetIfNotFound(instrumentId);
+
+    const float price = instrument.nominal * quotationToFloat(lastPriceResp.price());
 
     emit lastPriceChanged(instrumentId, price);
 }

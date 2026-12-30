@@ -19,7 +19,6 @@
 #include "src/config/decisions/sell/selldecision3config/selldecision3configwidget/iselldecision3configwidgetfactory_mock.h"
 #include "src/config/decisions/sell/selldecision4config/selldecision4configwidget/iselldecision4configwidgetfactory_mock.h"
 #include "src/config/iconfig_mock.h"
-#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/utils/filedialog/ifiledialogfactory_mock.h"
 #include "src/utils/messagebox/imessageboxutils_mock.h"
 #include "src/utils/settingseditor/isettingseditor_mock.h"
@@ -85,7 +84,6 @@ protected:
         logsTableModelFactoryMock            = new StrictMock<LogsTableModelFactoryMock>();
         portfolioTreeModelFactoryMock        = new StrictMock<PortfolioTreeModelFactoryMock>();
         fileDialogFactoryMock                = new StrictMock<FileDialogFactoryMock>();
-        instrumentsStorageMock               = new StrictMock<InstrumentsStorageMock>();
         messageBoxUtilsMock                  = new StrictMock<MessageBoxUtilsMock>();
         configMock                           = new StrictMock<ConfigMock>();
         configForSimulationMock              = new StrictMock<ConfigMock>();
@@ -135,13 +133,7 @@ protected:
         EXPECT_CALL(
             *portfolioTreeWidgetFactoryMock,
             newInstance(
-                portfolioTreeModelFactoryMock,
-                fileDialogFactoryMock,
-                instrumentsStorageMock,
-                messageBoxUtilsMock,
-                settingsEditorMock,
-                true,
-                NotNull()
+                portfolioTreeModelFactoryMock, fileDialogFactoryMock, messageBoxUtilsMock, settingsEditorMock, true, NotNull()
             )
         )
             .WillOnce(Return(portfolioTreeWidgetMock));
@@ -174,7 +166,6 @@ protected:
             logsTableModelFactoryMock,
             portfolioTreeModelFactoryMock,
             fileDialogFactoryMock,
-            instrumentsStorageMock,
             messageBoxUtilsMock,
             configMock,
             configForSimulationMock,
@@ -217,7 +208,6 @@ protected:
         delete logsTableModelFactoryMock;
         delete portfolioTreeModelFactoryMock;
         delete fileDialogFactoryMock;
-        delete instrumentsStorageMock;
         delete messageBoxUtilsMock;
         delete configMock;
         delete configForSimulationMock;
@@ -256,7 +246,6 @@ protected:
     StrictMock<LogsTableModelFactoryMock>*            logsTableModelFactoryMock;
     StrictMock<PortfolioTreeModelFactoryMock>*        portfolioTreeModelFactoryMock;
     StrictMock<FileDialogFactoryMock>*                fileDialogFactoryMock;
-    StrictMock<InstrumentsStorageMock>*               instrumentsStorageMock;
     StrictMock<MessageBoxUtilsMock>*                  messageBoxUtilsMock;
     StrictMock<ConfigMock>*                           configMock;
     StrictMock<ConfigMock>*                           configForSimulationMock;

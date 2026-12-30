@@ -2,7 +2,6 @@
 
 #include <gtest/gtest.h>
 
-#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/utils/filedialog/ifiledialogfactory_mock.h"
 #include "src/utils/messagebox/imessageboxutils_mock.h"
 #include "src/utils/settingseditor/isettingseditor_mock.h"
@@ -47,25 +46,17 @@ TEST_F(Test_PortfolioTreeWidgetFactory, Test_newInstance)
 
     StrictMock<PortfolioTreeModelFactoryMock> portfolioTreeModelFactoryMock;
     StrictMock<FileDialogFactoryMock>         fileDialogFactoryMock;
-    StrictMock<InstrumentsStorageMock>        instrumentsStorageMock;
     StrictMock<MessageBoxUtilsMock>           messageBoxUtilsMock;
     StrictMock<SettingsEditorMock>            settingsEditorMock;
 
     StrictMock<PortfolioTreeModelMock> portfolioTreeModelMock;
 
-    EXPECT_CALL(portfolioTreeModelFactoryMock, newInstance(&instrumentsStorageMock, NotNull()))
-        .WillOnce(Return(&portfolioTreeModelMock));
+    EXPECT_CALL(portfolioTreeModelFactoryMock, newInstance(NotNull())).WillOnce(Return(&portfolioTreeModelMock));
     EXPECT_CALL(portfolioTreeModelMock, rowCount(QModelIndex())).WillRepeatedly(Return(0));
     EXPECT_CALL(portfolioTreeModelMock, columnCount(QModelIndex())).WillRepeatedly(Return(0));
 
     const IPortfolioTreeWidget* widget = factory->newInstance(
-        &portfolioTreeModelFactoryMock,
-        &fileDialogFactoryMock,
-        &instrumentsStorageMock,
-        &messageBoxUtilsMock,
-        &settingsEditorMock,
-        true,
-        nullptr
+        &portfolioTreeModelFactoryMock, &fileDialogFactoryMock, &messageBoxUtilsMock, &settingsEditorMock, true, nullptr
     );
     ASSERT_TRUE(widget != nullptr);
 

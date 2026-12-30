@@ -18,7 +18,6 @@
 #include "src/config/decisions/sell/selldecision3config/selldecision3configwidget/iselldecision3configwidgetfactory_mock.h"
 #include "src/config/decisions/sell/selldecision4config/selldecision4configwidget/iselldecision4configwidgetfactory_mock.h"
 #include "src/config/iconfig_mock.h"
-#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/utils/filedialog/ifiledialogfactory_mock.h"
 #include "src/utils/messagebox/imessageboxutils_mock.h"
 #include "src/utils/settingseditor/isettingseditor_mock.h"
@@ -94,7 +93,6 @@ TEST_F(Test_DecisionMakerWidgetFactory, Test_newInstance)
     StrictMock<LogsTableModelFactoryMock>            logsTableModelFactoryMock;
     StrictMock<PortfolioTreeModelFactoryMock>        portfolioTreeModelFactoryMock;
     StrictMock<FileDialogFactoryMock>                fileDialogFactoryMock;
-    StrictMock<InstrumentsStorageMock>               instrumentsStorageMock;
     StrictMock<MessageBoxUtilsMock>                  messageBoxUtilsMock;
     StrictMock<ConfigMock>                           configMock;
     StrictMock<ConfigMock>                           configForSimulationMock;
@@ -150,13 +148,7 @@ TEST_F(Test_DecisionMakerWidgetFactory, Test_newInstance)
     EXPECT_CALL(
         portfolioTreeWidgetFactoryMock,
         newInstance(
-            &portfolioTreeModelFactoryMock,
-            &fileDialogFactoryMock,
-            &instrumentsStorageMock,
-            &messageBoxUtilsMock,
-            &settingsEditorMock,
-            true,
-            NotNull()
+            &portfolioTreeModelFactoryMock, &fileDialogFactoryMock, &messageBoxUtilsMock, &settingsEditorMock, true, NotNull()
         )
     )
         .WillOnce(Return(portfolioTreeWidgetMock));
@@ -190,7 +182,6 @@ TEST_F(Test_DecisionMakerWidgetFactory, Test_newInstance)
             &logsTableModelFactoryMock,
             &portfolioTreeModelFactoryMock,
             &fileDialogFactoryMock,
-            &instrumentsStorageMock,
             &messageBoxUtilsMock,
             &configMock,
             &configForSimulationMock,

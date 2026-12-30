@@ -41,7 +41,6 @@ struct DecisionMakerWidgetFactoryNewInstanceArgsMore15
         ILogsTableModelFactory*            _logsTableModelFactory,
         IPortfolioTreeModelFactory*        _portfolioTreeModelFactory,
         IFileDialogFactory*                _fileDialogFactory,
-        IInstrumentsStorage*               _instrumentsStorage,
         IMessageBoxUtils*                  _messageBoxUtils,
         IConfig*                           _config,
         IConfig*                           _configForSimulation,
@@ -70,7 +69,6 @@ struct DecisionMakerWidgetFactoryNewInstanceArgsMore15
         logsTableModelFactory(_logsTableModelFactory),
         portfolioTreeModelFactory(_portfolioTreeModelFactory),
         fileDialogFactory(_fileDialogFactory),
-        instrumentsStorage(_instrumentsStorage),
         messageBoxUtils(_messageBoxUtils),
         config(_config),
         configForSimulation(_configForSimulation),
@@ -103,7 +101,6 @@ struct DecisionMakerWidgetFactoryNewInstanceArgsMore15
     ILogsTableModelFactory*            logsTableModelFactory;
     IPortfolioTreeModelFactory*        portfolioTreeModelFactory;
     IFileDialogFactory*                fileDialogFactory;
-    IInstrumentsStorage*               instrumentsStorage;
     IMessageBoxUtils*                  messageBoxUtils;
     IConfig*                           config;
     IConfig*                           configForSimulation;

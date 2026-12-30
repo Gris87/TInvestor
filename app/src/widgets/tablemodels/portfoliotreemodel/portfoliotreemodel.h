@@ -6,8 +6,6 @@
 
 #include <QIcon>
 
-#include "src/storage/instruments/iinstrumentsstorage.h"
-
 
 
 class PortfolioTreeModel : public IPortfolioTreeModel
@@ -15,7 +13,7 @@ class PortfolioTreeModel : public IPortfolioTreeModel
     Q_OBJECT
 
 public:
-    explicit PortfolioTreeModel(IInstrumentsStorage* instrumentsStorage, QObject* parent = nullptr);
+    explicit PortfolioTreeModel(QObject* parent = nullptr);
     ~PortfolioTreeModel() override;
 
     PortfolioTreeModel(const PortfolioTreeModel& another)            = delete;
@@ -71,7 +69,6 @@ private:
     void reverseCategory(QList<PortfolioItem>* items);
     void updatePriceInCategory(PortfolioCategoryItem* category, bool updateAllowed);
 
-    IInstrumentsStorage* mInstrumentsStorage;
     QStringList          mHeader;
     QIcon                mHelpIcon;
     Portfolio            mPortfolio;
@@ -79,5 +76,4 @@ private:
     Qt::SortOrder        mSortOrder;
     bool                 mShowMoney;
     QMap<QString, float> mLastPricesUpdates; // Instrument ID => Price
-    QString              mBondString;
 };

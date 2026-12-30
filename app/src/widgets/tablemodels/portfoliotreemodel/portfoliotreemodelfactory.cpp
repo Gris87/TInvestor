@@ -17,7 +17,7 @@ PortfolioTreeModelFactory::~PortfolioTreeModelFactory()
     qDebug() << "Destroy PortfolioTreeModelFactory";
 }
 
-IPortfolioTreeModel* PortfolioTreeModelFactory::newInstance(IInstrumentsStorage* instrumentsStorage, QObject* parent) const
+IPortfolioTreeModel* PortfolioTreeModelFactory::newInstance(QObject* parent) const
 {
-    return new PortfolioTreeModel(instrumentsStorage, parent);
+    return new PortfolioTreeModel(parent);
 }

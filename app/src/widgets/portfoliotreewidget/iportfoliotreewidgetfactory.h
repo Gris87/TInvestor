@@ -22,7 +22,6 @@ public:
     virtual IPortfolioTreeWidget* newInstance(
         IPortfolioTreeModelFactory* portfolioTreeModelFactory,
         IFileDialogFactory*         fileDialogFactory,
-        IInstrumentsStorage*        instrumentsStorage,
         IMessageBoxUtils*           messageBoxUtils,
         ISettingsEditor*            settingsEditor,
         bool                        autoPilot,

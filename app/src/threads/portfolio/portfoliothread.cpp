@@ -192,15 +192,17 @@ void PortfolioThread::handlePortfolioResponse(const tinkoff::PortfolioResponse& 
         Instrument instrument = instruments.value(instrumentId);
         instrument.resetIfNotFound(instrumentId);
 
+        const double nominal = instrumentType == "futures" ? instrument.nominal : 1.0;
+
         item.instrumentId       = instrumentId;
         item.instrumentLogo     = mLogosStorage->getLogo(instrumentId);
         item.instrumentTicker   = instrument.ticker;
         item.instrumentName     = instrument.name;
         item.showPrices         = instrumentId != RUBLE_UID;
         item.available          = quotationToDouble(position.quantity());
-        item.price              = item.showPrices ? quotationToFloat(position.current_price()) : 1.0f;
-        item.avgPriceFifo       = item.showPrices ? quotationToFloat(position.average_position_price_fifo()) : 1.0f;
-        item.avgPriceWavg       = item.showPrices ? quotationToFloat(position.average_position_price()) : 1.0f;
+        item.price              = item.showPrices ? nominal * quotationToFloat(position.current_price()) : 1.0f;
+        item.avgPriceFifo       = item.showPrices ? nominal * quotationToFloat(position.average_position_price_fifo()) : 1.0f;
+        item.avgPriceWavg       = item.showPrices ? nominal * quotationToFloat(position.average_position_price()) : 1.0f;
         item.cost               = item.available * item.avgPriceFifo;
         item.yield              = (item.available * item.price) - item.cost;
         item.yieldPercent       = item.available > 0 ? ((item.price / item.avgPriceFifo) * HUNDRED_PERCENT) - HUNDRED_PERCENT

@@ -43,7 +43,6 @@ DecisionMakerWidgetFactory::newInstance(const DecisionMakerWidgetFactoryNewInsta
         args.logsTableModelFactory,
         args.portfolioTreeModelFactory,
         args.fileDialogFactory,
-        args.instrumentsStorage,
         args.messageBoxUtils,
         args.config,
         args.configForSimulation,

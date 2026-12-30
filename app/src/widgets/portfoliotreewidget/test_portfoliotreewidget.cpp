@@ -5,7 +5,6 @@
 #include <QDir>
 #include <gtest/gtest.h>
 
-#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/utils/filedialog/ifiledialog_mock.h"
 #include "src/utils/filedialog/ifiledialogfactory_mock.h"
 #include "src/utils/messagebox/imessageboxutils_mock.h"
@@ -35,7 +34,6 @@ protected:
 
         portfolioTreeModelFactoryMock = new StrictMock<PortfolioTreeModelFactoryMock>();
         fileDialogFactoryMock         = new StrictMock<FileDialogFactoryMock>();
-        instrumentsStorageMock        = new StrictMock<InstrumentsStorageMock>();
         messageBoxUtilsMock           = new StrictMock<MessageBoxUtilsMock>();
         settingsEditorMock            = new StrictMock<SettingsEditorMock>();
 
@@ -45,18 +43,12 @@ protected:
         QDir(appDir + "/test/dir_for_portfolio_tree").removeRecursively();
         QDir().mkpath(appDir + "/test/dir_for_portfolio_tree");
 
-        EXPECT_CALL(*portfolioTreeModelFactoryMock, newInstance(instrumentsStorageMock, NotNull()))
-            .WillOnce(Return(portfolioTreeModelMock));
+        EXPECT_CALL(*portfolioTreeModelFactoryMock, newInstance(NotNull())).WillOnce(Return(portfolioTreeModelMock));
         EXPECT_CALL(*portfolioTreeModelMock, rowCount(QModelIndex())).WillRepeatedly(Return(0));
         EXPECT_CALL(*portfolioTreeModelMock, columnCount(QModelIndex())).WillRepeatedly(Return(0));
 
         portfolioTreeWidget = new PortfolioTreeWidget(
-            portfolioTreeModelFactoryMock,
-            fileDialogFactoryMock,
-            instrumentsStorageMock,
-            messageBoxUtilsMock,
-            settingsEditorMock,
-            true
+            portfolioTreeModelFactoryMock, fileDialogFactoryMock, messageBoxUtilsMock, settingsEditorMock, true
         );
     }
 
@@ -65,7 +57,6 @@ protected:
         delete portfolioTreeWidget;
         delete portfolioTreeModelFactoryMock;
         delete fileDialogFactoryMock;
-        delete instrumentsStorageMock;
         delete messageBoxUtilsMock;
         delete settingsEditorMock;
         delete portfolioTreeModelMock;
@@ -76,7 +67,6 @@ protected:
     PortfolioTreeWidget*                       portfolioTreeWidget;
     StrictMock<PortfolioTreeModelFactoryMock>* portfolioTreeModelFactoryMock;
     StrictMock<FileDialogFactoryMock>*         fileDialogFactoryMock;
-    StrictMock<InstrumentsStorageMock>*        instrumentsStorageMock;
     StrictMock<MessageBoxUtilsMock>*           messageBoxUtilsMock;
     StrictMock<SettingsEditorMock>*            settingsEditorMock;
     StrictMock<PortfolioTreeModelMock>*        portfolioTreeModelMock;

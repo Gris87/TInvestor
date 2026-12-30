@@ -3,12 +3,14 @@
 #include <gtest/gtest.h>
 
 #include "src/grpc/igrpcclient_mock.h"
+#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/utils/timeutils/itimeutils_mock.h"
 
 
 
 using ::testing::InSequence;
 using ::testing::Return;
+using ::testing::ReturnRef;
 using ::testing::StrictMock;
 
 
@@ -18,22 +20,25 @@ class Test_PortfolioLastPriceThread : public ::testing::Test
 protected:
     void SetUp() override
     {
-        timeUtilsMock  = new StrictMock<TimeUtilsMock>();
-        grpcClientMock = new StrictMock<GrpcClientMock>();
+        instrumentsStorageMock = new StrictMock<InstrumentsStorageMock>();
+        timeUtilsMock          = new StrictMock<TimeUtilsMock>();
+        grpcClientMock         = new StrictMock<GrpcClientMock>();
 
-        thread = new PortfolioLastPriceThread(timeUtilsMock, grpcClientMock);
+        thread = new PortfolioLastPriceThread(instrumentsStorageMock, timeUtilsMock, grpcClientMock);
     }
 
     void TearDown() override
     {
         delete thread;
+        delete instrumentsStorageMock;
         delete timeUtilsMock;
         delete grpcClientMock;
     }
 
-    PortfolioLastPriceThread*   thread;
-    StrictMock<TimeUtilsMock>*  timeUtilsMock;
-    StrictMock<GrpcClientMock>* grpcClientMock;
+    PortfolioLastPriceThread*           thread;
+    StrictMock<InstrumentsStorageMock>* instrumentsStorageMock;
+    StrictMock<TimeUtilsMock>*          timeUtilsMock;
+    StrictMock<GrpcClientMock>*         grpcClientMock;
 };
 
 
@@ -84,8 +89,13 @@ TEST_F(Test_PortfolioLastPriceThread, Test_run)
 
     marketDataResponse->set_allocated_last_price(lastPrice);
 
+    Instruments instruments;
+
     EXPECT_CALL(*grpcClientMock, createMarketDataStreamForLastPrice(QStringList() << "aaaaa")).WillOnce(Return(marketDataStream));
     EXPECT_CALL(*grpcClientMock, readMarketDataStream(marketDataStream)).WillOnce(Return(marketDataResponse));
+    EXPECT_CALL(*instrumentsStorageMock, readLock());
+    EXPECT_CALL(*instrumentsStorageMock, getInstruments()).WillOnce(ReturnRef(instruments));
+    EXPECT_CALL(*instrumentsStorageMock, readUnlock());
     EXPECT_CALL(*grpcClientMock, readMarketDataStream(marketDataStream)).WillOnce(Return(nullptr));
     EXPECT_CALL(*timeUtilsMock, interruptibleSleep(5000, QThread::currentThread())).WillOnce(Return(false));
     EXPECT_CALL(*grpcClientMock, cancelMarketDataStream(marketDataStream));

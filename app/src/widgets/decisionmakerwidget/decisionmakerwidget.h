@@ -54,7 +54,6 @@ public:
         ILogsTableModelFactory*            logsTableModelFactory,
         IPortfolioTreeModelFactory*        portfolioTreeModelFactory,
         IFileDialogFactory*                fileDialogFactory,
-        IInstrumentsStorage*               instrumentsStorage,
         IMessageBoxUtils*                  messageBoxUtils,
         IConfig*                           config,
         IConfig*                           configForSimulation,

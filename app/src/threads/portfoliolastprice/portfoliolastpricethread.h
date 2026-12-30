@@ -7,6 +7,7 @@
 #include <QReadWriteLock>
 
 #include "src/grpc/igrpcclient.h"
+#include "src/storage/instruments/iinstrumentsstorage.h"
 #include "src/utils/timeutils/itimeutils.h"
 
 
@@ -16,7 +17,9 @@ class PortfolioLastPriceThread : public IPortfolioLastPriceThread
     Q_OBJECT
 
 public:
-    explicit PortfolioLastPriceThread(ITimeUtils* timeUtils, IGrpcClient* grpcClient, QObject* parent = nullptr);
+    explicit PortfolioLastPriceThread(
+        IInstrumentsStorage* instrumentsStorage, ITimeUtils* timeUtils, IGrpcClient* grpcClient, QObject* parent = nullptr
+    );
     ~PortfolioLastPriceThread() override;
 
     PortfolioLastPriceThread(const PortfolioLastPriceThread& another)            = delete;
@@ -32,6 +35,7 @@ public:
 private:
     void handleLastPrice(const tinkoff::LastPrice& lastPriceResp);
 
+    IInstrumentsStorage*              mInstrumentsStorage;
     QReadWriteLock*                   mRwMutex;
     ITimeUtils*                       mTimeUtils;
     IGrpcClient*                      mGrpcClient;
