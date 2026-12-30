@@ -396,10 +396,24 @@ bool OperationsThread::requestOperations()
 void OperationsThread::handleOperationItem(const tinkoff::OperationItem& tinkoffOperation, Operation* res)
 {
     QString                      instrumentId      = QString::fromStdString(tinkoffOperation.instrument_uid());
+    const QString                instrumentType    = QString::fromStdString(tinkoffOperation.instrument_type());
     const QString                positionUid       = QString::fromStdString(tinkoffOperation.position_uid());
     const qint64                 originalTimestamp = timeToTimestamp(tinkoffOperation.date());
     const tinkoff::OperationType operationType     = tinkoffOperation.type();
     const double                 payment           = quotationToDouble(tinkoffOperation.payment());
+
+    mInstrumentsStorage->readLock();
+    Instrument instrument = mInstrumentsStorage->getInstruments().value(instrumentId);
+    mInstrumentsStorage->readUnlock();
+
+    instrument.resetIfNotFound(instrumentId);
+
+    if (instrumentId == RUBLE_UID)
+    {
+        instrument.pricePrecision = 2; // Price precision for ruble is 4 while we want 2
+    }
+
+    const double nominal = instrumentType == "futures" ? instrument.nominal : 1.0;
 
     double    avgPriceFifo = 0.0;
     double    avgPriceWavg = 0.0;
@@ -503,7 +517,8 @@ void OperationsThread::handleOperationItem(const tinkoff::OperationItem& tinkoff
             else if (tinkoffOperation.quantity_done() > qAbs(quantityAndCost.quantity))
             {
                 yield = quotationDiff(
-                    quotationMultiply(tinkoffOperation.price(), quantityAndCost.quantity), quantityAndCost.costFifo
+                    quotationFromDouble(nominal * quotationToDouble(tinkoffOperation.price()) * quantityAndCost.quantity),
+                    quantityAndCost.costFifo
                 );
 
                 const Quotation avgCostFifoQuotation = quantityAndCost.costFifo;
@@ -602,6 +617,7 @@ void OperationsThread::handleOperationItem(const tinkoff::OperationItem& tinkoff
             if (instrumentId == "")
             {
                 instrumentId = RUBLE_UID;
+                instrument.resetIfNotFound(instrumentId);
             }
 
             if (operationType == tinkoff::OPERATION_TYPE_INPUT || operationType == tinkoff::OPERATION_TYPE_OUTPUT)
@@ -623,17 +639,6 @@ void OperationsThread::handleOperationItem(const tinkoff::OperationItem& tinkoff
             quotationToDouble(mTotalYieldWithCommission) / quotationToDouble(mInputMoney) * HUNDRED_PERCENT;
     }
 
-    mInstrumentsStorage->readLock();
-    Instrument instrument = mInstrumentsStorage->getInstruments().value(instrumentId);
-    mInstrumentsStorage->readUnlock();
-
-    instrument.resetIfNotFound(instrumentId);
-
-    if (instrumentId == RUBLE_UID)
-    {
-        instrument.pricePrecision = 2; // Price precision for ruble is 4 while we want 2
-    }
-
     mLogosStorage->readLock();
     res->instrumentLogo = mLogosStorage->getLogo(instrumentId);
     mLogosStorage->readUnlock();
@@ -644,7 +649,7 @@ void OperationsThread::handleOperationItem(const tinkoff::OperationItem& tinkoff
     res->instrumentTicker                = instrument.ticker;
     res->instrumentName                  = instrument.name;
     res->description                     = QString::fromStdString(tinkoffOperation.description());
-    res->price                           = quotationToFloat(tinkoffOperation.price());
+    res->price                           = nominal * quotationToFloat(tinkoffOperation.price());
     res->fifoItems                       = quantityAndCost.fifoItems;
     res->avgPriceFifo                    = avgPriceFifo;
     res->avgPriceWavg                    = avgPriceWavg;

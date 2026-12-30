@@ -1,6 +1,4 @@
 Replace RetryClient with simple client and retries
-Need to test with bonds on sandbox (operations/portfolio)
-Need to test with futures on sandbox (CCX6, NRX6)
 Validate future part calculation (NRX6) and double check with follower mode
 GetOrderBook Take into account Nominal for bonds for following/trading. Price = Nominal * price / 100
 Incredible trading of TMON when price changes (-0.5% - +0.5%)
