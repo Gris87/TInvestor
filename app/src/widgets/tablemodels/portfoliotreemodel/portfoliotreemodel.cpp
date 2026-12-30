@@ -24,8 +24,9 @@ const QColor CELL_FONT_COLOR           = QColor("#97AEC4");         // clazy:exc
 
 
 
-PortfolioTreeModel::PortfolioTreeModel(QObject* parent) :
+PortfolioTreeModel::PortfolioTreeModel(IInstrumentsStorage* instrumentsStorage, QObject* parent) :
     IPortfolioTreeModel(parent),
+    mInstrumentsStorage(instrumentsStorage),
     mHeader(),
     mHelpIcon(":/assets/images/question.png"),
     mPortfolio(),
@@ -39,6 +40,8 @@ PortfolioTreeModel::PortfolioTreeModel(QObject* parent) :
     mHeader << tr("Name") << tr("Available") << tr("Price") << tr("Avg price") << tr("Cost") << tr("Part") << tr("Yield")
             << tr("Yield, %") << tr("Daily yield, %");
     Q_ASSERT_X(mHeader.size() == PORTFOLIO_COLUMN_COUNT, __FUNCTION__, "Header is incorrect");
+
+    mBondString = tr("Bond");
 }
 
 PortfolioTreeModel::~PortfolioTreeModel()
@@ -917,6 +920,17 @@ void PortfolioTreeModel::updatePriceInCategory(PortfolioCategoryItem* category, 
         if (mLastPricesUpdates.contains(item.instrumentId))
         {
             item.price = mLastPricesUpdates.value(item.instrumentId);
+
+            if (category->name == mBondString)
+            {
+                mInstrumentsStorage->readLock();
+                Instrument instrument = mInstrumentsStorage->getInstruments().value(item.instrumentId);
+                mInstrumentsStorage->readUnlock();
+
+                instrument.resetIfNotFound(item.instrumentId);
+
+                item.price *= instrument.nominal;
+            }
 
             const double currentCost = item.available * item.price;
 

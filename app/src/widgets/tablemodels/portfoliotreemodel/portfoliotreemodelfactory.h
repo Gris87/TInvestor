@@ -15,5 +15,5 @@ public:
     PortfolioTreeModelFactory(const PortfolioTreeModelFactory& another)            = delete;
     PortfolioTreeModelFactory& operator=(const PortfolioTreeModelFactory& another) = delete;
 
-    IPortfolioTreeModel* newInstance(QObject* parent) const override;
+    IPortfolioTreeModel* newInstance(IInstrumentsStorage* instrumentsStorage, QObject* parent) const override;
 };

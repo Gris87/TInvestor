@@ -154,12 +154,12 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/dialogs/authdialog/authdialog.cpp" line="62"/>
+        <location filename="../../src/dialogs/authdialog/authdialog.cpp" line="63"/>
         <source>Token is invalid</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/dialogs/authdialog/authdialog.cpp" line="62"/>
+        <location filename="../../src/dialogs/authdialog/authdialog.cpp" line="63"/>
         <source>You should provide correct token</source>
         <translation></translation>
     </message>
@@ -876,7 +876,12 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="111"/>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="43"/>
+        <source>Bond</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="113"/>
         <source>Average price by FIFO</source>
         <translation></translation>
     </message>
@@ -983,20 +988,20 @@
     <message>
         <location filename="../../src/widgets/tablemodels/operationstablemodel/operationstablemodel.cpp" line="297"/>
         <location filename="../../src/widgets/tablemodels/operationstablemodel/operationstablemodel.cpp" line="303"/>
-        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="358"/>
-        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="372"/>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="360"/>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="374"/>
         <location filename="../../src/widgets/tablemodels/stockstablemodel/stockstablemodel.cpp" line="295"/>
         <location filename="../../src/widgets/tablemodels/stockstablemodel/stockstablemodel.cpp" line="305"/>
         <source>From: %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="336"/>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="338"/>
         <source>Average price by WAVG: %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="347"/>
+        <location filename="../../src/widgets/tablemodels/portfoliotreemodel/portfoliotreemodel.cpp" line="349"/>
         <source>With yield: %1</source>
         <translation></translation>
     </message>
@@ -1556,19 +1561,19 @@
 <context>
     <name>StockCollectThread</name>
     <message>
-        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="298"/>
+        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="299"/>
         <source>Downloading metadata</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="616"/>
-        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="644"/>
+        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="632"/>
+        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="660"/>
         <source>Downloading logos</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="1007"/>
-        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="1015"/>
+        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="1023"/>
+        <location filename="../../src/threads/stockcollect/stockcollectthread.cpp" line="1031"/>
         <source>Obtain stocks data</source>
         <translation></translation>
     </message>

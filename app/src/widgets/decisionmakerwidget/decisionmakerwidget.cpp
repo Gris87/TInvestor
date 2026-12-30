@@ -37,6 +37,7 @@ DecisionMakerWidget::DecisionMakerWidget(
     ILogsTableModelFactory*            logsTableModelFactory,
     IPortfolioTreeModelFactory*        portfolioTreeModelFactory,
     IFileDialogFactory*                fileDialogFactory,
+    IInstrumentsStorage*               instrumentsStorage,
     IMessageBoxUtils*                  messageBoxUtils,
     IConfig*                           config,
     IConfig*                           configForSimulation,
@@ -97,7 +98,7 @@ DecisionMakerWidget::DecisionMakerWidget(
         ui->bestConfigTab
     );
     mPortfolioTreeWidget = portfolioTreeWidgetFactory->newInstance(
-        portfolioTreeModelFactory, fileDialogFactory, messageBoxUtils, mSettingsEditor, autoPilot, this
+        portfolioTreeModelFactory, fileDialogFactory, instrumentsStorage, messageBoxUtils, mSettingsEditor, autoPilot, this
     );
 
     switchChart(CHART_TYPE_YIELD);

@@ -3,8 +3,6 @@
 #include <gtest/gtest.h>
 
 #include "src/config/iconfig_mock.h"
-#include "src/storage/instruments/iinstrumentsstorage_mock.h"
-#include "src/storage/user/iuserstorage_mock.h"
 #include "src/utils/filedialog/ifiledialogfactory_mock.h"
 #include "src/utils/settingseditor/isettingseditor_mock.h"
 #include "src/widgets/tablemodels/operationstablemodel/ioperationstablemodel_mock.h"

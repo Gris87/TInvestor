@@ -31,6 +31,7 @@ constexpr double COLUMN_GAP      = 0.71;
 PortfolioTreeWidget::PortfolioTreeWidget(
     IPortfolioTreeModelFactory* portfolioTreeModelFactory,
     IFileDialogFactory*         fileDialogFactory,
+    IInstrumentsStorage*        instrumentsStorage,
     IMessageBoxUtils*           messageBoxUtils,
     ISettingsEditor*            settingsEditor,
     bool                        autoPilot,
@@ -50,7 +51,7 @@ PortfolioTreeWidget::PortfolioTreeWidget(
 
     ui->setupUi(this);
 
-    mPortfolioTreeModel = portfolioTreeModelFactory->newInstance(this);
+    mPortfolioTreeModel = portfolioTreeModelFactory->newInstance(instrumentsStorage, this);
 
     ui->treeView->setModel(mPortfolioTreeModel);
     ui->treeView->setItemDelegateForColumn(PORTFOLIO_NAME_COLUMN, new InstrumentItemDelegate(ui->treeView));

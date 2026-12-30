@@ -20,5 +20,7 @@ public:
     PortfolioTreeModelFactoryMock(const PortfolioTreeModelFactoryMock& another)            = delete;
     PortfolioTreeModelFactoryMock& operator=(const PortfolioTreeModelFactoryMock& another) = delete;
 
-    MOCK_METHOD(IPortfolioTreeModel*, newInstance, (QObject * parent), (const, override));
+    MOCK_METHOD(
+        IPortfolioTreeModel*, newInstance, (IInstrumentsStorage * instrumentsStorage, QObject* parent), (const, override)
+    );
 };

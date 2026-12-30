@@ -2,6 +2,7 @@
 
 
 
+#include "src/storage/instruments/iinstrumentsstorage.h"
 #include "src/widgets/tablemodels/portfoliotreemodel/iportfoliotreemodel.h"
 
 
@@ -15,5 +16,5 @@ public:
     IPortfolioTreeModelFactory(const IPortfolioTreeModelFactory& another)            = delete;
     IPortfolioTreeModelFactory& operator=(const IPortfolioTreeModelFactory& another) = delete;
 
-    virtual IPortfolioTreeModel* newInstance(QObject* parent) const = 0;
+    virtual IPortfolioTreeModel* newInstance(IInstrumentsStorage* instrumentsStorage, QObject* parent) const = 0;
 };

@@ -111,10 +111,7 @@ QJsonObject Instrument::toJsonObject() const
 
 bool operator==(const Instrument& lhs, const Instrument& rhs)
 {
-    return lhs.ticker == rhs.ticker &&
-           lhs.name == rhs.name &&
-           lhs.lot == rhs.lot &&
-           qAbs(lhs.nominal - rhs.nominal) < DOUBLE_EPSILON &&
-           lhs.pricePrecision == rhs.pricePrecision &&
+    return lhs.ticker == rhs.ticker && lhs.name == rhs.name && lhs.lot == rhs.lot &&
+           qAbs(lhs.nominal - rhs.nominal) < DOUBLE_EPSILON && lhs.pricePrecision == rhs.pricePrecision &&
            lhs.minPriceIncrement == rhs.minPriceIncrement;
 }

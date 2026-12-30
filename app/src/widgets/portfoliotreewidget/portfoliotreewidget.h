@@ -29,6 +29,7 @@ public:
     explicit PortfolioTreeWidget(
         IPortfolioTreeModelFactory* portfolioTreeModelFactory,
         IFileDialogFactory*         fileDialogFactory,
+        IInstrumentsStorage*        instrumentsStorage,
         IMessageBoxUtils*           messageBoxUtils,
         ISettingsEditor*            settingsEditor,
         bool                        autoPilot,

@@ -3,6 +3,7 @@
 #include <QBrush>
 #include <gtest/gtest.h>
 
+#include "src/storage/instruments/iinstrumentsstorage_mock.h"
 #include "src/widgets/tablemodels/modelroles.h"
 
 
@@ -11,20 +12,28 @@ const char* const RUBLE_UID = "a92e2e25-a698-45cc-a781-167cf465257c";
 
 
 
+using ::testing::StrictMock;
+
+
+
 class Test_PortfolioTreeModel : public ::testing::Test
 {
 protected:
     void SetUp() override
     {
-        model = new PortfolioTreeModel();
+        instrumentsStorageMock = new StrictMock<InstrumentsStorageMock>();
+
+        model = new PortfolioTreeModel(instrumentsStorageMock);
     }
 
     void TearDown() override
     {
         delete model;
+        delete instrumentsStorageMock;
     }
 
     PortfolioTreeModel* model;
+    StrictMock<InstrumentsStorageMock>* instrumentsStorageMock;
 };
 
 

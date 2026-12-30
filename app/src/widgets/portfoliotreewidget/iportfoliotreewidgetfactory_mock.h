@@ -24,11 +24,12 @@ public:
         IPortfolioTreeWidget*,
         newInstance,
         (IPortfolioTreeModelFactory * portfolioTreeModelFactory,
-         IFileDialogFactory* fileDialogFactory,
-         IMessageBoxUtils*   messageBoxUtils,
-         ISettingsEditor*    settingsEditor,
-         bool                autoPilot,
-         QWidget*            parent),
+         IFileDialogFactory*  fileDialogFactory,
+         IInstrumentsStorage* instrumentsStorage,
+         IMessageBoxUtils*    messageBoxUtils,
+         ISettingsEditor*     settingsEditor,
+         bool                 autoPilot,
+         QWidget*             parent),
         (const, override)
     );
 };

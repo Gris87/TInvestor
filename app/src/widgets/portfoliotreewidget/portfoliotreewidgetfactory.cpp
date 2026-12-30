@@ -20,6 +20,7 @@ PortfolioTreeWidgetFactory::~PortfolioTreeWidgetFactory()
 IPortfolioTreeWidget* PortfolioTreeWidgetFactory::newInstance(
     IPortfolioTreeModelFactory* portfolioTreeModelFactory,
     IFileDialogFactory*         fileDialogFactory,
+    IInstrumentsStorage*        instrumentsStorage,
     IMessageBoxUtils*           messageBoxUtils,
     ISettingsEditor*            settingsEditor,
     bool                        autoPilot,
@@ -27,6 +28,6 @@ IPortfolioTreeWidget* PortfolioTreeWidgetFactory::newInstance(
 ) const
 {
     return new PortfolioTreeWidget(
-        portfolioTreeModelFactory, fileDialogFactory, messageBoxUtils, settingsEditor, autoPilot, parent
+        portfolioTreeModelFactory, fileDialogFactory, instrumentsStorage, messageBoxUtils, settingsEditor, autoPilot, parent
     );
 }

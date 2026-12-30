@@ -470,11 +470,20 @@ obtainInstrumentsFromFutures(QThread* parentThread, IGrpcClient* grpcClient, Ins
                 const QString instrumentId = QString::fromStdString(tinkoffFuture.uid());
 
                 Instrument instrument;
-                instrument.ticker            = QString::fromStdString(tinkoffFuture.ticker());
-                instrument.name              = QString::fromStdString(tinkoffFuture.name());
-                instrument.lot               = tinkoffFuture.lot();
-                instrument.nominal           = quotationToDouble(tinkoffFuture.min_price_increment_amount()) /
-                                     quotationToDouble(tinkoffFuture.min_price_increment());
+                instrument.ticker = QString::fromStdString(tinkoffFuture.ticker());
+                instrument.name   = QString::fromStdString(tinkoffFuture.name());
+                instrument.lot    = tinkoffFuture.lot();
+
+                if (tinkoffFuture.min_price_increment().units() != 0 || tinkoffFuture.min_price_increment().nano() != 0)
+                {
+                    instrument.nominal = quotationToDouble(tinkoffFuture.min_price_increment_amount()) /
+                                         quotationToDouble(tinkoffFuture.min_price_increment());
+                }
+                else
+                {
+                    instrument.nominal = 1.0;
+                }
+
                 instrument.pricePrecision    = quotationPrecision(tinkoffFuture.min_price_increment());
                 instrument.minPriceIncrement = quotationConvert(tinkoffFuture.min_price_increment());
 
